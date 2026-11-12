@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Business Platform – Interactive Proposal Explorer</title>
-<meta name="description" content="Interactive overview of the Business Platform: how it works, service roadmaps, platform preview and running costs.">
+<title>CoWork Platform – Interactive Proposal Explorer</title>
+<meta name="description" content="Interactive overview of the CoWork Platform: how it works, service roadmaps, platform preview and running costs.">
 <style>
 :root{
   --mid:#0B1B3F;--mid2:#16295C;--ind:#4F46E5;--ind2:#6366F1;--teal:#14B8A6;--amber:#F59E0B;--coral:#F43F5E;
@@ -619,10 +619,10 @@ svg.chart text{font-family:inherit;fill:var(--muted);font-size:11px}
   <linearGradient id="areag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6366F1" stop-opacity=".35"/><stop offset="1" stop-color="#14B8A6" stop-opacity=".02"/></linearGradient>
   <linearGradient id="artg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#14B8A6"/></linearGradient>
 </defs></svg>
-<div class="mtop" role="banner"><b>Business Platform</b><button type="button" id="themeM" aria-label="Toggle dark mode">◐ Theme</button></div>
+<div class="mtop" role="banner"><b>CoWork Platform</b><button type="button" id="themeM" aria-label="Toggle dark mode">◐ Theme</button></div>
 <nav class="sidebar" aria-label="Views">
   <div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" style="color:#fff"><path class="d" d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
-    <div><b>Business Platform</b><span>Interactive proposal explorer</span></div></div>
+    <div><b>CoWork Platform</b><span>Interactive proposal explorer</span></div></div>
   <div class="nav" id="nav"></div>
   <div class="side-foot"><button type="button" id="theme" aria-label="Toggle dark mode">◐ Dark mode</button></div>
 </nav>
@@ -1240,7 +1240,7 @@ function route() {
     window.scrollTo(0, 0); countUp($("#v-" + view));
     if (!reduced) $$("#v-" + view + " .card, #v-" + view + " .btile, #v-" + view + " .layer").slice(0, 40).forEach((c, i) => { c.classList.remove("enter"); void c.offsetWidth; c.style.animationDelay = (i * 35) + "ms"; c.classList.add("enter"); });
   }
-  document.title = (view === "overview" ? "" : VIEWS.find(v=>v.id===view).label + " – ") + "Business Platform – Interactive Proposal Explorer";
+  document.title = (view === "overview" ? "" : VIEWS.find(v=>v.id===view).label + " – ") + "CoWork Platform – Interactive Proposal Explorer";
 }
 addEventListener("hashchange", route);
 
@@ -1309,7 +1309,7 @@ $("#overall").innerHTML = `<p style="margin:0">${esc(DATA.overall)}</p>`;
 
 /* ================= HOW IT WORKS ================= */
 const ART_TXT = 'font-size="13" font-weight="700" fill="#0F172A"';
-function browser(inner, url="Business Platform") {
+function browser(inner, url="CoWork Platform") {
   return `<rect x="40" y="26" width="440" height="268" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
   <rect x="40" y="26" width="440" height="34" rx="16" fill="#F1F5F9"/><rect x="40" y="46" width="440" height="14" fill="#F1F5F9"/>
   <circle cx="60" cy="43" r="5" fill="#F43F5E"/><circle cx="76" cy="43" r="5" fill="#F59E0B"/><circle cx="92" cy="43" r="5" fill="#14B8A6"/>
@@ -1620,9 +1620,9 @@ function drawFE() {
   $("#layerPanel").innerHTML = `<div class="row"><h2 style="margin:0">${icon("monitor")} Customer website</h2><span class="spacer"></span>${RIB}
     <div class="toggle" role="group" aria-label="Device" id="devT"><button type="button" data-d="desk" aria-pressed="${FE.dev === "desk"}">${icon("monitor")} Desktop</button><button type="button" data-d="mob" aria-pressed="${FE.dev === "mob"}">${icon("mobile")} Mobile</button></div></div>
     <p class="small muted" style="margin:6px 0 0">Click through it like a real site: pick a service on the home page and follow the buttons.</p>
-    <div class="devwrap"><div class="device ${FE.dev}"><div class="bar"><i></i><i></i><i></i><span class="url">Business Platform</span></div>
+    <div class="devwrap"><div class="device ${FE.dev}"><div class="bar"><i></i><i></i><i></i><span class="url">CoWork Platform</span></div>
       <div class="screen"><span class="ribbon ribbon-abs">Illustrative</span>
-        <div class="site-nav"><span class="lg"></span><b>Business Platform</b><span class="links"><span>Services</span><span>How it works</span><span>Dashboard</span></span></div>
+        <div class="site-nav"><span class="lg"></span><b>CoWork Platform</b><span class="links"><span>Services</span><span>How it works</span><span>Dashboard</span></span></div>
         <div class="site-body" id="siteBody"></div></div></div></div>
     <div class="sstep" id="sstep">${SCREENS.map((s, i) => `<button type="button" data-s="${i}" class="${i === FE.scr ? "on" : ""}">${i + 1}. ${s}</button>`).join("")}</div>`;
   $("#devT").onclick = e => { const b = e.target.closest("button"); if (b) { FE.dev = b.dataset.d; drawFE(); } };
@@ -1742,7 +1742,7 @@ const ADMIN = [
 function drawAD() {
   $("#layerPanel").innerHTML = `<div class="row"><h2 style="margin:0">${icon("grid")} Admin dashboard</h2><span class="spacer"></span>${RIB}</div>
     <p class="small muted" style="margin:6px 0 0">Click the sections on the left. Action buttons update the sample statuses so you can see how the team would work.</p>
-    <div class="devwrap"><div class="device desk"><div class="bar"><i></i><i></i><i></i><span class="url">Admin · Business Platform</span></div>
+    <div class="devwrap"><div class="device desk"><div class="bar"><i></i><i></i><i></i><span class="url">Admin · CoWork Platform</span></div>
       <div class="admin"><span class="ribbon ribbon-abs">Illustrative</span><aside id="adNav"><div class="ttl"><span class="lg" style="width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#4F46E5,#14B8A6)"></span>Admin</div>
       ${ADMIN.map((s, i) => `<button type="button" data-a="${i}" class="${i === AD.sec ? "on" : ""}">${icon(s.i)}${s.n}</button>`).join("")}</aside><main id="adMain"></main></div></div></div>`;
   $("#adNav").onclick = e => { const b = e.target.closest("[data-a]"); if (b) { AD.sec = +b.dataset.a; $$("#adNav button").forEach(x => x.classList.toggle("on", x === b)); drawAdMain(); } };
