@@ -633,7 +633,7 @@ svg.chart text{font-family:inherit;fill:var(--muted);font-size:11px}
 <section class="view" id="v-overview" aria-labelledby="h-overview">
   <div class="hero"><span class="orb o1"></span><span class="orb o2"></span>
     <p class="eyebrow">Interactive proposal explorer</p>
-    <h1 id="h-overview">Business Platform</h1>
+    <h1 id="h-overview">CoWork Platform</h1>
     <p>A unified digital business ecosystem designed to simplify how businesses discover, access, purchase and manage professional workspace and business-support services.</p>
     <div class="row"><a class="btn" href="#how"><svg class="i" viewBox="0 0 24 24"><path class="d" d="M7 4v16l13-8z"/></svg>See how it works</a><div class="chips" id="heroChips"></div></div>
   </div>
@@ -1018,7 +1018,6 @@ const DATA = {
     {name:"SMS & OTP", need:"Login OTPs, verification codes and alerts", usage:"400 SMS", cost:80, view:"comms"},
     {name:"Email", need:"Account, application, payment and service notifications", usage:"800 emails", cost:150, view:"comms"},
     {name:"Voice calls", need:"Reminders and customer support calls", usage:"50 minutes", cost:233, view:"comms"},
-    {name:"Payment gateway", need:"UPI, cards and net banking payments", usage:"50 transactions of ₹2,000", cost:2000},
     {name:"Courier integration", need:"Mail forwarding, shipment booking and tracking", usage:"20 shipments", cost:800, view:"courier"},
     {name:"Maps & location", need:"Address autocomplete and branch location", usage:"Launch usage", cost:0}
   ],
@@ -1874,7 +1873,6 @@ const SCALE = {
   "SMS & OTP":{scale:true, q:400, unit:"SMS"},
   "Email":{scale:true, q:800, unit:"emails"},
   "Voice calls":{scale:true, q:50, unit:"minutes"},
-  "Payment gateway":{scale:true, q:50, unit:"transactions of ₹2,000"},
   "Courier integration":{scale:true, q:20, unit:"shipments"},
   "Maps & location":{scale:false}
 };
