@@ -407,6 +407,9 @@ table.at td{padding:9px 10px;border-top:1px solid #EEF2F7;vertical-align:middle}
 .happy span.h.lit{background:var(--teal);border-color:var(--teal);color:#fff}
 .happy .arr{color:var(--muted)}
 
+.diagfig{margin:18px 0 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card2,transparent)}
+.diagfig img{display:block;width:100%;height:auto;border-radius:10px;cursor:zoom-in;background:#fff}
+.diagfig figcaption{margin-top:8px;text-align:center}
 /* ---------- courier ---------- */
 .timeline{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:10px}
 .timeline::before{content:"";position:absolute;left:4%;right:4%;top:21px;height:3px;background:var(--line)}
@@ -565,7 +568,7 @@ svg.chart text{font-family:inherit;fill:var(--muted);font-size:11px}
   <div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" style="color:#fff"><path class="d" d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
     <div><b>Business Platform</b><span>Interactive proposal explorer</span></div></div>
   <div class="nav" id="nav"></div>
-  <div class="side-foot"><button type="button" id="theme" aria-label="Toggle dark mode">◐ Dark mode</button><button type="button" id="printBtn">⎙ Print summary</button></div>
+  <div class="side-foot"><button type="button" id="theme" aria-label="Toggle dark mode">◐ Dark mode</button></div>
 </nav>
 <div class="main">
 <main id="views">
@@ -605,7 +608,6 @@ svg.chart text{font-family:inherit;fill:var(--muted);font-size:11px}
   </div>
   <div class="ctrls">
     <button class="btn ghost" type="button" id="scPrev">← Back</button>
-    <button class="btn" type="button" id="scPlay">▶ Autoplay</button>
     <button class="btn ghost" type="button" id="scNext">Next →</button>
     <span class="spacer"></span>
     <button class="btn ghost" type="button" id="scBts" aria-pressed="false">⚙ Behind the scenes</button>
@@ -616,7 +618,7 @@ svg.chart text{font-family:inherit;fill:var(--muted);font-size:11px}
 <!-- SERVICES -->
 <section class="view" id="v-services" aria-labelledby="h-services">
   <div class="vhead"><div><p class="eyebrow">Business verticals &amp; customer journeys</p><h1 id="h-services">Five services, one platform</h1>
-  <p class="lead">Pick a service and press play to watch its customer journey as a roadmap.</p></div>
+  <p class="lead">Pick a service and its customer journey plays automatically as a roadmap, with the detailed diagram below it.</p></div>
   <div class="toggle" id="cmpT" role="group" aria-label="Mode"><button type="button" aria-pressed="true" data-m="one">Roadmap</button><button type="button" aria-pressed="false" data-m="cmp">Compare journeys</button></div></div>
   <div class="grid g5 vstrip swipe" id="vstrip" role="tablist" aria-label="Services"></div>
   <div id="vdetail"></div>
@@ -676,7 +678,7 @@ svg.chart text{font-family:inherit;fill:var(--muted);font-size:11px}
   <div class="vhead"><div><p class="eyebrow">Courier &amp; mail management</p><h1 id="h-courier">From mail arrival to doorstep</h1>
   <p class="lead">How mail forwarding works for Virtual Office customers, who delivers it and what it costs.</p></div></div>
   <div class="card">
-    <div class="row"><h3 style="margin:0">How mail forwarding works</h3><span class="spacer"></span><button class="btn" id="tlPlay" type="button">▶ Play</button></div>
+    <div class="row"><h3 style="margin:0">How mail forwarding works</h3></div>
     <div class="timeline" id="timeline"><div class="prog" id="tlProg"></div></div>
     <div class="tldetail callout" id="tlDetail" aria-live="polite"></div>
     <p class="small muted" style="margin:12px 0 0">Unclaimed items need a written policy (for example, hold 30 days, then return to sender) in the Virtual Office terms.</p>
@@ -752,7 +754,7 @@ svg.chart text{font-family:inherit;fill:var(--muted);font-size:11px}
 <section class="view" id="v-summary" aria-labelledby="h-summary">
   <div class="vhead"><div><p class="eyebrow">Overall cost summary</p><h1 id="h-summary">The proposal on one screen</h1>
   <p class="lead">Every cost figure stated in the proposal, with a link to where it comes from.</p></div>
-  <button class="btn noprint" id="printBtn2" type="button">⎙ Print / Save as PDF</button></div>
+  </div>
   <div class="grid g2">
     <div class="card"><h3>Stated cost figures</h3><div id="sumRows"></div></div>
     <div class="grid" style="gap:16px;align-content:start">
@@ -913,12 +915,11 @@ const DATA = {
     {name:"KYC, KYB & eSign", need:"PAN, identity, face verification, GST/CIN checks and digital signatures", usage:"20 verifications", cost:800, view:"kyc"},
     {name:"WhatsApp", need:"Customer notifications and document requests", usage:"800 messages", cost:626, view:"comms"},
     {name:"SMS & OTP", need:"Login OTPs, verification codes and alerts", usage:"400 SMS", cost:80, view:"comms"},
-    {name:"Email", need:"Account, application, payment and service notifications", usage:"800 emails", cost:1875, view:"comms"},
+    {name:"Email", need:"Account, application, payment and service notifications", usage:"800 emails", cost:150, view:"comms"},
     {name:"Voice calls", need:"Reminders and customer support calls", usage:"50 minutes", cost:233, view:"comms"},
     {name:"Payment gateway", need:"UPI, cards and net banking payments", usage:"50 transactions of ₹2,000", cost:2000},
     {name:"Courier integration", need:"Mail forwarding, shipment booking and tracking", usage:"20 shipments", cost:800, view:"courier"},
-    {name:"Maps & location", need:"Address autocomplete and branch location", usage:"Launch usage", cost:0},
-    {name:"Monitoring & security", need:"Error tracking, application monitoring and security alerts", usage:"Basic free tier", cost:null}
+    {name:"Maps & location", need:"Address autocomplete and branch location", usage:"Launch usage", cost:0}
   ],
   events:[
     {name:"Google Cloud Next '27", org:"Google", loc:"International", st:"Upcoming", rel:"Medium",
@@ -1097,7 +1098,7 @@ function hideTip() { tipEl().classList.remove("show"); }
 /* ---------------- navigation ---------------- */
 const VIEWS = [
   {id:"overview", label:"Overview", icon:"home"},
-  {id:"how", label:"How it works", icon:"play", isNew:true},
+  {id:"how", label:"How it works", icon:"play"},
   {id:"services", label:"Services", icon:"layers"},
   {id:"tech", label:"Technology", icon:"monitor"},
   {id:"kyc", label:"KYC & eSign", icon:"shield"},
@@ -1272,16 +1273,15 @@ function drawScene() {
 $("#scenebar").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { stopAuto(); scene = +b.dataset.i; drawScene(); } });
 $("#scPrev").onclick = () => { stopAuto(); scene = Math.max(0, scene - 1); drawScene(); };
 $("#scNext").onclick = () => { stopAuto(); scene = Math.min(DATA.scenes.length - 1, scene + 1); drawScene(); };
-function stopAuto() { clearInterval(scTimer); scTimer = null; $("#scPlay").textContent = "▶ Autoplay"; }
-$("#scPlay").onclick = () => {
-  if (scTimer) return stopAuto();
-  if (scene === DATA.scenes.length - 1) { scene = 0; drawScene(); }
-  $("#scPlay").textContent = "❚❚ Pause";
+function stopAuto() { clearInterval(scTimer); scTimer = null; }
+function startAuto() {
+  stopAuto();
+  scene = 0; drawScene();
   scTimer = setInterval(() => { if (scene >= DATA.scenes.length - 1) return stopAuto(); scene++; drawScene(); }, 4200);
-};
+}
 $("#scBts").onclick = () => { btsOpen = !btsOpen; drawScene(); };
 $("#howMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; howMode = b.dataset.m; $$("#howMode button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawScene(); });
-onShow.how = () => drawScene();
+onShow.how = () => { drawScene(); startAuto(); };
 document.addEventListener("keydown", e => {
   if (currentView !== "how" || ["INPUT","SELECT"].includes(document.activeElement.tagName)) return;
   if (e.key === "ArrowRight") $("#scNext").click(); if (e.key === "ArrowLeft") $("#scPrev").click();
@@ -1318,22 +1318,23 @@ function renderVertical(id) {
      <div id="roadWrap"></div>
      <div class="stepnote" id="stepNote"></div>
      <div class="ctrls">
-       <button class="btn teal" type="button" id="rPlay">▶ Play journey</button>
        <button class="btn ghost" type="button" id="rPrev" aria-label="Previous step">←</button>
        <button class="btn ghost" type="button" id="rNext" aria-label="Next step">→</button>
        <button class="btn ghost" type="button" id="rReplay">↺ Replay</button>
        <span class="spacer"></span>
-       <button class="btn ghost" type="button" id="rDiag">${icon("eye")} View detailed diagram</button>
      </div>
      <div id="outcomeBox"></div>
+     <figure class="diagfig"><img src="${v.img}" alt="${esc(v.fig)}" loading="lazy" id="rDiagImg"><figcaption class="small muted">${esc(v.fig)} · click to enlarge</figcaption></figure>
    </div>
    <details class="more"><summary>Service description &amp; target customers</summary><p><b>Service.</b> ${esc(v.service)}</p><p><b>Target customers.</b> ${esc(v.target)}</p></details>`;
-  $("#rDiag").onclick = () => openLB(v.img, v.fig);
-  $("#rPlay").onclick = () => togglePlay(v);
+  $("#rDiagImg").onclick = () => openLB(v.img, v.fig);
   $("#rPrev").onclick = () => { stopRoad(); goStep(v, roadState[v.id] - 1); };
   $("#rNext").onclick = () => { stopRoad(); goStep(v, roadState[v.id] + 1); };
-  $("#rReplay").onclick = () => { stopRoad(); roadState[v.id] = 0; drawRoad(v, true); togglePlay(v); };
+  $("#rReplay").onclick = () => { stopRoad(); roadState[v.id] = 0; drawRoad(v, true); playRoad(v); };
   drawRoad(v, true);
+  roadState[v.id] = 0;
+  goStep(v, 0, true);
+  playRoad(v);
 }
 
 let RD = null; // current road geometry
@@ -1421,12 +1422,10 @@ function goStep(v, i, instant) {
     }
   } else { ob.innerHTML = ""; delete ob.dataset.shown; }
 }
-function stopRoad() { clearInterval(roadTimer); roadTimer = null; const b = $("#rPlay"); if (b) b.textContent = "▶ Play journey"; }
-function togglePlay(v) {
-  if (roadTimer) return stopRoad();
+function stopRoad() { clearInterval(roadTimer); roadTimer = null; }
+function playRoad(v) {
+  stopRoad();
   const n = DATA.road[v.id].length;
-  if (roadState[v.id] >= n - 1) { roadState[v.id] = 0; goStep(v, 0, true); }
-  $("#rPlay").textContent = "❚❚ Pause";
   roadTimer = setInterval(() => { if (roadState[v.id] >= n - 1) return stopRoad(); goStep(v, roadState[v.id] + 1); }, reduced ? 600 : 1300);
 }
 document.addEventListener("keydown", e => {
@@ -1707,7 +1706,8 @@ function tlSet(i) {
 }
 $("#timeline").addEventListener("click", e => { const b = e.target.closest(".tl"); if (b) { clearInterval(tlTimer); tlSet(+b.dataset.i); } });
 let tlTimer = null;
-$("#tlPlay").addEventListener("click", () => { clearInterval(tlTimer); let i = 0; tlSet(0); tlTimer = setInterval(() => { i++; if (i >= DATA.mailFlow.length) return clearInterval(tlTimer); tlSet(i); }, reduced ? 200 : 1000); });
+function tlPlay() { clearInterval(tlTimer); let i = 0; tlSet(0); tlTimer = setInterval(() => { i++; if (i >= DATA.mailFlow.length) return clearInterval(tlTimer); tlSet(i); }, reduced ? 200 : 1000); }
+onShow.courier = () => tlPlay();
 tlSet(0);
 const S = DATA.shipping;
 $("#estW").innerHTML = S.weights.map((w, i) => `<option value="${i}">${w}</option>`).join("");
@@ -1740,8 +1740,7 @@ const SCALE = {
   "Voice calls":{scale:true, q:50, unit:"minutes"},
   "Payment gateway":{scale:true, q:50, unit:"transactions of ₹2,000"},
   "Courier integration":{scale:true, q:20, unit:"shipments"},
-  "Maps & location":{scale:false},
-  "Monitoring & security":{scale:false}
+  "Maps & location":{scale:false}
 };
 let N = 100;
 const csel = new Set(DATA.integrations.map((x, i) => x.cost != null ? i : null).filter(i => i != null));
@@ -1882,8 +1881,6 @@ let th = "light"; try { th = localStorage.getItem("bp-theme") || "light"; } catc
 setTheme(th);
 const toggleTheme = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 $("#theme").onclick = toggleTheme; $("#themeM").onclick = toggleTheme;
-const doPrint = () => { if (location.hash !== "#summary") { location.hash = "summary"; setTimeout(() => print(), 400); } else print(); };
-$("#printBtn").onclick = doPrint; $("#printBtn2").onclick = doPrint;
 route();
 
 </script>
