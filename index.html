@@ -407,6 +407,62 @@ table.at td{padding:9px 10px;border-top:1px solid #EEF2F7;vertical-align:middle}
 .happy span.h.lit{background:var(--teal);border-color:var(--teal);color:#fff}
 .happy .arr{color:var(--muted)}
 
+/* ---------- digital marketing ---------- */
+.mktcost{border:1px solid rgba(194,65,12,.35);background:linear-gradient(135deg,var(--ambersoft),var(--card) 60%)}
+.mktbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.timeline.mkt4{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:760px){.timeline.mkt4{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.timeline.mkt4::before,.timeline.mkt4 .prog{display:none}}
+/* ---------- AI layer ---------- */
+.aiwrap{position:relative;overflow:hidden;margin-top:6px;display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:center;padding:24px 26px;border-radius:22px;
+  border:1px solid var(--line);background:linear-gradient(135deg,#0B1B3F 0%,#16295C 55%,#1B2E6B 100%);color:#E8EDFB;box-shadow:var(--shadow2)}
+.aiwrap .aifoot{grid-column:1/-1;font-size:11.5px;color:#9FB0DA;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+.aiwrap .aifoot a{color:#7DE3D3;text-decoration-color:rgba(125,227,211,.45)}
+.aibg{position:absolute;inset:0;pointer-events:none;z-index:0}
+.aibg span{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(70px);opacity:.4}
+.aibg span:nth-child(1){background:#4F46E5;top:-210px;left:-90px;animation:aidrift 14s ease-in-out infinite alternate}
+.aibg span:nth-child(2){background:#14B8A6;bottom:-250px;right:-70px;animation:aidrift 18s ease-in-out infinite alternate-reverse}
+@keyframes aidrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(60px,40px,0) scale(1.15)}}
+
+/* orbit */
+.aiorb{position:relative;z-index:1;width:340px;height:340px;justify-self:center}
+.aiorb::before{content:"";position:absolute;inset:38px;border-radius:50%;border:1px dashed rgba(255,255,255,.17);animation:aispin 46s linear infinite}
+@keyframes aispin{to{transform:rotate(360deg)}}
+.core{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#6366F1,#14B8A6);box-shadow:0 0 34px rgba(99,102,241,.6)}
+.core b{font-size:19px;letter-spacing:2px;color:#fff;z-index:2}
+.core .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(125,227,211,.65);animation:aipulse 3.2s ease-out infinite}
+.core .r2{animation-delay:1.6s}
+@keyframes aipulse{from{transform:scale(1);opacity:.75}to{transform:scale(2.1);opacity:0}}
+.beam{position:absolute;left:50%;top:50%;width:41%;height:2px;transform-origin:0 50%;z-index:0;
+  background:linear-gradient(90deg,rgba(125,227,211,.05),rgba(125,227,211,.75));transition:transform .55s cubic-bezier(.3,.8,.3,1)}
+.beam i{position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:#7DE3D3;box-shadow:0 0 12px #14B8A6;animation:aisend 1.6s ease-in-out infinite}
+@keyframes aisend{0%{left:6%;opacity:0}20%{opacity:1}90%{left:94%;opacity:1}100%{left:94%;opacity:0}}
+.aind{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;cursor:pointer;padding:0;z-index:2}
+.aind .dot{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,18,44,.75);
+  color:#C6D1EE;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.aind .nlb{font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:#93A4CE;transition:color .25s}
+.aind:hover .dot{background:rgba(255,255,255,.14);color:#fff}
+.aind.on .dot{background:linear-gradient(135deg,#6366F1,#14B8A6);color:#fff;transform:scale(1.18);box-shadow:0 0 22px rgba(20,184,166,.6)}
+.aind.on .nlb{color:#fff;font-weight:700}
+
+/* read-out */
+.airead{position:relative;z-index:1}
+.aicap{min-height:150px}
+.aicap .in{animation:aiup .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes aiup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.aicap .verb{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;padding:3px 11px;border-radius:999px;
+  background:rgba(125,227,211,.16);color:#7DE3D3;margin-bottom:10px}
+.aicap h3{font-size:22px;margin:0 0 8px;letter-spacing:-.3px;color:#fff}
+.aicap p{margin:0;font-size:14px;color:#C9D4EF;max-width:52ch}
+.aigrid{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.gnode{display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#B8C5E6;border-radius:999px;
+  padding:5px 13px 5px 10px;font-size:12.5px;cursor:pointer;transition:background .2s,color .2s}
+.gnode svg.i{width:15px;height:15px}
+.gnode:hover{background:rgba(255,255,255,.13);color:#fff}
+.gnode.on{background:rgba(125,227,211,.18);border-color:rgba(125,227,211,.5);color:#fff;font-weight:600}
+@media (prefers-reduced-motion:reduce){.aibg span,.aiorb::before,.core .ring,.beam i,.aicap .in{animation:none!important}.aicap .in{opacity:1}}
+@media (max-width:980px){.aiwrap{grid-template-columns:1fr;padding:18px}.aiorb{width:300px;height:300px}.aind .dot{width:40px;height:40px}.aicap{min-height:0}.aicap h3{font-size:19px}}
+@media (max-width:560px){.aiorb{display:none}}
 .diagfig{margin:18px 0 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card2,transparent)}
 .diagfig img{display:block;width:100%;height:auto;border-radius:10px;cursor:zoom-in;background:#fff}
 .diagfig figcaption{margin-top:8px;text-align:center}
@@ -581,7 +637,7 @@ svg.chart text{font-family:inherit;fill:var(--muted);font-size:11px}
     <p>A unified digital business ecosystem designed to simplify how businesses discover, access, purchase and manage professional workspace and business-support services.</p>
     <div class="row"><a class="btn" href="#how"><svg class="i" viewBox="0 0 24 24"><path class="d" d="M7 4v16l13-8z"/></svg>See how it works</a><div class="chips" id="heroChips"></div></div>
   </div>
-  <h2>At a glance</h2>
+  <h2>Estimated Value</h2>
   <div class="grid g4 kpis" id="kpis"></div>
   <h2>How the platform fits together</h2>
   <div class="card" style="padding:12px 12px 6px">
@@ -590,6 +646,19 @@ svg.chart text{font-family:inherit;fill:var(--muted);font-size:11px}
   </div>
   <h2>Platform capabilities</h2>
   <div class="grid g4" id="caps"></div>
+  <h2>What AI can do here <span class="badge b-estimate">Optional add-on</span></h2>
+  <div class="aiwrap" id="aiWrap">
+    <div class="aibg" aria-hidden="true"><span></span><span></span></div>
+    <div class="aiorb" id="aiOrb">
+      <div class="beam" id="aiBeam" aria-hidden="true"><i></i></div>
+      <div class="core" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><b>AI</b></div>
+    </div>
+    <div class="airead">
+      <div class="aicap" id="aiCap" aria-live="polite"></div>
+      <div class="aigrid" id="aiGrid" role="tablist" aria-label="AI capabilities"></div>
+    </div>
+    <div class="aifoot">Staff approve anything important before it goes out &middot; It only uses your own records, so nothing is made up &middot; Optional, and priced on its own</div>
+  </div>
   <div class="callout" style="margin-top:18px" id="overall"></div>
 </section>
 
@@ -748,6 +817,38 @@ svg.chart text{font-family:inherit;fill:var(--muted);font-size:11px}
   <h2>Sponsorship &amp; attendance costs</h2>
   <p class="small muted" style="margin-top:-6px">Figures marked client estimate are the client's preliminary planning numbers, reproduced as given and not verified. All 2026 AWS Summit editions have already taken place and 2027 dates are not yet announced; the only upcoming AWS event is re:Invent.</p>
   <div class="grid g3" id="spons"></div>
+</section>
+
+<!-- DIGITAL MARKETING -->
+<section class="view" id="v-marketing" aria-labelledby="h-marketing">
+  <div class="vhead"><div><p class="eyebrow">Growth &amp; reach</p><h1 id="h-marketing">Digital marketing</h1>
+  <p class="lead">Regular organic content, paid campaigns and lead capture across Instagram, Facebook, YouTube and LinkedIn &mdash; so enquiries land in the platform instead of getting lost in a DM.</p></div></div>
+
+  <div class="card mktcost">
+    <div class="row" style="gap:14px;flex-wrap:wrap;align-items:flex-start">
+      <div><h3 style="margin:0">Cost for this is separate, and it follows your budget</h3>
+        <p class="small" style="margin:8px 0 0;max-width:72ch">Digital marketing is not included in the platform or integration costs anywhere else in this proposal. It is quoted on its own, and what it costs depends entirely on the monthly budget you set.</p></div>
+      <span class="spacer"></span><span class="badge b-quote">Quote</span>
+    </div>
+    <div class="grid g2" style="margin-top:14px;gap:12px">
+      <div class="mktbox"><b>Ad budget &mdash; you decide</b><p class="small muted" style="margin:6px 0 0">Paid straight to Instagram, Facebook, YouTube or LinkedIn. Start small, raise it on what works, pause it any month. Reach and lead volume move with this number.</p></div>
+      <div class="mktbox"><b>Content &amp; campaign management</b><p class="small muted" style="margin:6px 0 0">A monthly fee for the posts, reels, videos, campaign setup and reporting. Scoped to how much content you want each month, and quoted separately.</p></div>
+    </div>
+  </div>
+
+  <h2>What we do for you</h2>
+  <div class="grid g4" id="mktWork"></div>
+
+  <h2>Where we post</h2>
+  <div class="chips" id="mktChips" style="margin-bottom:12px"></div>
+  <div class="grid g2" id="mktChan"></div>
+
+  <h2>How a scroll becomes a customer</h2>
+  <div class="card">
+    <div class="timeline mkt4" id="mktTl"><div class="prog" id="mktProg"></div></div>
+    <div class="tldetail callout" id="mktDetail" aria-live="polite"></div>
+    <p class="small muted" style="margin:12px 0 0">Every enquiry arrives with the platform&rsquo;s own onboarding, so marketing and the customer record are never two separate lists.</p>
+  </div>
 </section>
 
 <!-- SUMMARY -->
@@ -1014,6 +1115,20 @@ const PAL = ["#4F46E5","#14B8A6","#0B1B3F","#F59E0B","#818CF8","#2DD4BF","#F43F5
 const ACTOR = {C:{n:"Customer", c:"#4F46E5"}, P:{n:"Platform (automatic)", c:"#14B8A6"}, A:{n:"Admin team", c:"#F59E0B"}};
 const KEYC = {Documents:"#6366F1", KYC:"#0D9488", Agreement:"#7C3AED", Payment:"#D97706", Activation:"#E11D48"};
 
+const AI_CAPS = [
+  {k:"Writes", icon:"pen", t:"Writes the paperwork for you",
+   d:"Agreements, letters and reminders are written using the customer\u2019s own details. Staff just read the draft, change what they want and send it."},
+  {k:"Reads", icon:"doc", t:"Fills in forms from documents",
+   d:"It reads the PAN, GST or address document the customer uploads, puts those details into the form, and points out anything that does not match."},
+  {k:"Replies", icon:"chat", t:"Answers questions any time of day",
+   d:"Simple questions \u2014 what my plan covers, did my payment go through, where is my parcel \u2014 are answered from that customer\u2019s own records. Anything harder goes to a staff member."},
+  {k:"Checks", icon:"shield", t:"Helps staff check each case",
+   d:"For every case waiting for review, it says in one line what failed and what it would do next. The staff member still makes the decision."},
+  {k:"Sorts", icon:"mail", t:"Sorts the post as it arrives",
+   d:"From the photo of an envelope it works out who sent it, and marks important letters such as a tax notice so the customer sees them first."},
+  {k:"Reports", icon:"chart", t:"Explains the month in simple words",
+   d:"It turns the admin dashboard into a short, plain report: which renewals are due, which applications are stuck, and what was spent."}
+];
 const ICONS = {
  home:'<path class="d" d="M5 10v10h14V10l-7-6z"/><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/>',
  play:'<path class="d" d="M7 4v16l13-8z"/>',
@@ -1106,6 +1221,7 @@ const VIEWS = [
   {id:"courier", label:"Courier & Mail", icon:"truck"},
   {id:"costs", label:"Cost Calculator", icon:"calc"},
   {id:"events", label:"Events", icon:"cal"},
+  {id:"marketing", label:"Digital Marketing", icon:"rocket"},
   {id:"summary", label:"Summary", icon:"list"}
 ];
 $("#nav").innerHTML = VIEWS.map(v => `<button type="button" data-v="${v.id}">${icon(v.icon)}<span>${v.label}</span>${v.isNew?'<span class="new">NEW</span>':""}</button>`).join("");
@@ -1152,6 +1268,26 @@ $("#kpis").innerHTML = kpis.map(k => `<button type="button" class="card click kp
 $("#kpis").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) location.hash = b.dataset.go; });
 $("#caps").innerHTML = DATA.capabilities.map(c => `<div class="card"><div class="ic">${icon(c.icon)}</div><h3>${esc(c.t)}</h3>
   <p class="small muted" style="margin:0">${esc(c.s)}</p><details class="more"><summary>Details</summary><p>${esc(c.d)}</p></details></div>`).join("");
+const AI_ANG = AI_CAPS.map((c, i) => -90 + i * (360 / AI_CAPS.length));
+$("#aiOrb").insertAdjacentHTML("afterbegin", AI_CAPS.map((c, i) => {
+  const a = AI_ANG[i] * Math.PI / 180;
+  return `<button type="button" role="tab" class="aind" data-i="${i}" aria-selected="false" style="left:${50 + Math.cos(a) * 41}%;top:${50 + Math.sin(a) * 41}%">
+    <span class="dot">${icon(c.icon)}</span><span class="nlb">${esc(c.k)}</span></button>`;
+}).join(""));
+$("#aiGrid").innerHTML = AI_CAPS.map((c, i) => `<button type="button" class="gnode" data-i="${i}">${icon(c.icon)}<span>${esc(c.k)}</span></button>`).join("");
+let aiIx = -1, aiTimer = null;
+function aiDraw(i) {
+  aiIx = i; const c = AI_CAPS[i];
+  $$("#aiOrb .aind").forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-selected", k === i); });
+  $$("#aiGrid .gnode").forEach((b, k) => b.classList.toggle("on", k === i));
+  $("#aiBeam").style.transform = `rotate(${AI_ANG[i]}deg)`;
+  $("#aiCap").innerHTML = `<div class="in"><span class="verb">${esc(c.k)}</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div>`;
+}
+function aiCycle() { clearInterval(aiTimer); aiTimer = setInterval(() => aiDraw((aiIx + 1) % AI_CAPS.length), reduced ? 6000 : 4000); }
+$("#aiWrap").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) { aiDraw(+b.dataset.i); aiCycle(); } });
+$("#aiWrap").addEventListener("mouseenter", () => clearInterval(aiTimer));
+$("#aiWrap").addEventListener("mouseleave", aiCycle);
+onShow.overview = () => { aiDraw(0); aiCycle(); };
 $("#overall").innerHTML = `<p style="margin:0">${esc(DATA.overall)}</p>`;
 (function(){
   const svg = $("#flowSvg");
@@ -1744,7 +1880,7 @@ const SCALE = {
 };
 let N = 100;
 const csel = new Set(DATA.integrations.map((x, i) => x.cost != null ? i : null).filter(i => i != null));
-const COLS = ["#0B1B3F","#4F46E5","#14B8A6","#F59E0B","#818CF8","#2DD4BF","#F43F5E","#64748B","#A5B4FC"];
+const COLS = ["#0B1B3F","#4F46E5","#14B8A6","#F59E0B","#818CF8","#2DD4BF","#F43F5E","#64748B","#A5B4FC","#0EA5E9"];
 const itemCost = (x, n) => x.cost == null ? null : (SCALE[x.name].scale ? x.cost * n / 100 : x.cost);
 const totalFor = n => DATA.integrations.reduce((a, x, i) => a + (csel.has(i) && x.cost != null ? itemCost(x, n) : 0), 0);
 $("#presets").innerHTML = [100,250,500,1000,2500,5000].map(p => `<button type="button" class="chip" data-p="${p}" aria-pressed="${p === 100}">${p.toLocaleString("en-IN")}</button>`).join("");
@@ -1844,6 +1980,59 @@ $("#spons").innerHTML = DATA.sponsorship.map(s => `<div class="card"><div class=
   <p class="small" style="margin:10px 0 0">${esc(s.ben)}</p>
   ${(s.headline || s.est) ? `<details class="more"><summary>Full cost wording</summary><p>${esc(s.cost)}</p></details>` : ""}</div>`).join("");
 
+
+/* ================= DIGITAL MARKETING ================= */
+const MKT_WORK = [
+  {i:"pen", t:"Organic content", s:"Posts that earn reach without paying for it.",
+   d:"Reels, short videos, office tours, service explainers, customer stories and festival posts \u2014 made for each platform and posted to a steady schedule."},
+  {i:"user", t:"Lead generation", s:"Enquiries land in the platform, not in a DM.",
+   d:"Lead forms, click-to-WhatsApp buttons and landing pages that feed the onboarding flow, so an enquiry becomes a customer record the team can act on."},
+  {i:"bolt", t:"Boosting &amp; campaigns", s:"Put money behind what is already working.",
+   d:"Boost the posts people respond to, and run targeted campaigns by city, interest, job title or company size when you want a push on a specific service."},
+  {i:"chart", t:"Reporting", s:"A plain monthly read on what it brought in.",
+   d:"Reach, enquiries, cost per lead and which platform actually brings business \u2014 so the next month\u2019s budget goes where it works."}
+];
+const MKT_CHAN = [
+  {n:"Instagram", i:"mobile", tag:"Reels & stories", who:"Founders, freelancers and small teams nearby",
+   do:["Reels: office tours, a day at the space, service explainers", "Stories with polls, launches and offers", "Click-to-WhatsApp from the profile and from ads"]},
+  {n:"Facebook", i:"users", tag:"Local reach & lead forms", who:"Local business owners and walk-in enquiries",
+   do:["Lead forms that collect name, number and service", "Posts into local business and startup groups", "Retargeting people who visited the website"]},
+  {n:"YouTube", i:"play", tag:"Search & trust", who:"People actively searching before they enquire",
+   do:["Walkthrough videos of the space and the dashboard", "Explainers: virtual office, company setup, compliance", "Customer stories that answer the usual doubts"]},
+  {n:"LinkedIn", i:"building", tag:"B2B & high value", who:"Foreign companies, IPO and incubation enquiries",
+   do:["Company page posts and founder posts", "Ads targeted by job title, industry and company size", "Service announcements aimed at decision makers"]}
+];
+const MKT_FLOW = [
+  {s:"Seen", t:"Someone sees a reel, a video or an ad on Instagram, Facebook, YouTube or LinkedIn."},
+  {s:"Clicked", t:"They tap through to the website, a landing page or a WhatsApp chat."},
+  {s:"Enquiry", t:"They fill the lead form or send a message, and it lands in the platform as a new enquiry."},
+  {s:"Followed up", t:"The team replies, sends the service details and books a visit or a call."},
+  {s:"Customer", t:"They go through the normal onboarding \u2014 documents, verification, agreement and payment."}
+];
+$("#mktWork").innerHTML = MKT_WORK.map(w => `<div class="card"><div class="ic">${icon(w.i)}</div><h3>${w.t}</h3>
+  <p class="small muted" style="margin:0">${esc(w.s)}</p><details class="more"><summary>Details</summary><p>${esc(w.d)}</p></details></div>`).join("");
+let mktF = MKT_CHAN[0].n;
+$("#mktChips").innerHTML = ["All"].concat(MKT_CHAN.map(c => c.n)).map((t, k) => `<button type="button" class="chip" aria-pressed="${k === 0}" data-t="${t}">${t}</button>`).join("");
+mktF = "All";
+function drawMkt() {
+  $("#mktChan").innerHTML = MKT_CHAN.filter(c => mktF === "All" || c.n === mktF).map(c => `<div class="card">
+    <div class="row"><div class="ic">${icon(c.i)}</div><h3 style="margin:0">${esc(c.n)}</h3><span class="spacer"></span><span class="pill">${esc(c.tag)}</span></div>
+    <div class="small muted" style="margin:10px 0 8px">Who it reaches: <b style="color:var(--text)">${esc(c.who)}</b></div>
+    ${c.do.map(d => `<div class="check"><span class="ok">${icon("tick")}</span><div class="small">${esc(d)}</div></div>`).join("")}</div>`).join("");
+}
+$("#mktChips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mktF = b.dataset.t; $$("#mktChips button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawMkt(); });
+drawMkt();
+$("#mktTl").insertAdjacentHTML("beforeend", MKT_FLOW.map((m, i) => `<button type="button" class="tl" data-i="${i}" aria-label="Step ${i + 1}: ${esc(m.s)}"><div class="c">${i + 1}</div><div class="lbl">${esc(m.s)}</div></button>`).join(""));
+function mktSet(i) {
+  $$("#mktTl .tl").forEach((t, k) => t.classList.toggle("lit", k <= i));
+  $("#mktProg").style.width = (i / (MKT_FLOW.length - 1) * 92) + "%";
+  $("#mktDetail").innerHTML = `<b>Step ${i + 1} of ${MKT_FLOW.length} \u2013 ${esc(MKT_FLOW[i].s)}:</b> ${esc(MKT_FLOW[i].t)}`;
+}
+let mktTimer = null;
+function mktPlay() { clearInterval(mktTimer); let i = 0; mktSet(0); mktTimer = setInterval(() => { i++; if (i >= MKT_FLOW.length) return clearInterval(mktTimer); mktSet(i); }, reduced ? 200 : 1100); }
+$("#mktTl").addEventListener("click", e => { const b = e.target.closest(".tl"); if (b) { clearInterval(mktTimer); mktSet(+b.dataset.i); } });
+onShow.marketing = () => mktPlay();
+mktSet(0);
 
 /* ================= SUMMARY ================= */
 const AW = DATA.aws;
