@@ -1018,8 +1018,7 @@ const DATA = {
     {name:"SMS & OTP", need:"Login OTPs, verification codes and alerts", usage:"400 SMS", cost:80, view:"comms"},
     {name:"Email", need:"Account, application, payment and service notifications", usage:"800 emails", cost:150, view:"comms"},
     {name:"Voice calls", need:"Reminders and customer support calls", usage:"50 minutes", cost:233, view:"comms"},
-    {name:"Courier integration", need:"Mail forwarding, shipment booking and tracking", usage:"20 shipments", cost:800, view:"courier"},
-    {name:"Maps & location", need:"Address autocomplete and branch location", usage:"Launch usage", cost:0}
+    {name:"Courier integration", need:"Mail forwarding, shipment booking and tracking", usage:"20 shipments", cost:800, view:"courier"}
   ],
   events:[
     {name:"Google Cloud Next '27", org:"Google", loc:"International", st:"Upcoming", rel:"Medium",
@@ -1873,8 +1872,7 @@ const SCALE = {
   "SMS & OTP":{scale:true, q:400, unit:"SMS"},
   "Email":{scale:true, q:800, unit:"emails"},
   "Voice calls":{scale:true, q:50, unit:"minutes"},
-  "Courier integration":{scale:true, q:20, unit:"shipments"},
-  "Maps & location":{scale:false}
+  "Courier integration":{scale:true, q:20, unit:"shipments"}
 };
 let N = 100;
 const csel = new Set(DATA.integrations.map((x, i) => x.cost != null ? i : null).filter(i => i != null));
